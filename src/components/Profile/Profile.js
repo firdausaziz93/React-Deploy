@@ -1,15 +1,12 @@
 import { Typography } from "@material-ui/core";
 import React from "react";
 import "./Profile.css";
-import firdaus from "../../assets/images/Firdaus.jpg";
 import CustomTimeline, { CustomTimelineSeparator } from "../Timeline/Timeline";
-import resumeData from "../../utils/resumeData";
 import PersonOutlineOutlinedIcon from "@material-ui/icons/PersonOutlineOutlined";
 import TimelineItem from "@material-ui/lab/TimelineItem";
 import TimelineContent from "@material-ui/lab/TimelineContent";
 import CustomButton from "../Button/Button";
 import GetAppOutlinedIcon from "@material-ui/icons/GetAppOutlined";
-import fileURL from "../../files/FIRDAUS-CV-.pdf";
 
 const CustomTimelineItem = ({ title, text, link }) => (
   <TimelineItem className={"timeline_firstItem"}>
@@ -18,7 +15,7 @@ const CustomTimelineItem = ({ title, text, link }) => (
       {link ? (
         <Typography className="timelineItem_text">
           <span>{title}: </span>{" "}
-          <a href={link} target="_blank">
+          <a href={link} target="_blank" rel="noreferrer">
             {text}
           </a>
         </Typography>
@@ -31,9 +28,11 @@ const CustomTimelineItem = ({ title, text, link }) => (
   </TimelineItem>
 );
 
-const Profile = () => {
+const Profile = ({ resumeData }) => {
   const downloadCv = () => {
-    window.open(fileURL, "_blank", "fullscreen=yes");
+    if (resumeData.cvFile) {
+      window.open(resumeData.cvFile, "_blank", "noopener,noreferrer");
+    }
     return false;
   };
 
@@ -45,20 +44,22 @@ const Profile = () => {
       </div>
 
       <figure className="profile_image">
-        <img src={firdaus} alt="" />
+        <img src={resumeData.photo} alt={`${resumeData.name} profile`} />
       </figure>
 
       <div className="profile_information">
         <CustomTimeline icon={<PersonOutlineOutlinedIcon />}>
           <CustomTimelineItem title="Name" text={resumeData.name} />
           <CustomTimelineItem title="Title" text={resumeData.title} />
+          <CustomTimelineItem title="Birthday" text={resumeData.birthday} />
           <CustomTimelineItem title="Email" text={resumeData.email} />
-
-          {Object.keys(resumeData.socials).map((key) => (
+          <CustomTimelineItem title="Phone" text={resumeData.phone} />
+          {Object.entries(resumeData.socials).map(([key, social]) => (
             <CustomTimelineItem
-              title={key}
-              text={resumeData.socials[key].text}
-              link={resumeData.socials[key].link}
+              key={key}
+              title={social.title || key}
+              text={social.text || social.title}
+              link={social.link}
             />
           ))}
         </CustomTimeline>

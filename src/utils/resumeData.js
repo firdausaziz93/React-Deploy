@@ -4,6 +4,8 @@ import FacebookIcon from "@material-ui/icons/Facebook";
 import InstagramIcon from "@material-ui/icons/Instagram";
 import LinkedInIcon from "@material-ui/icons/LinkedIn";
 import { AssignmentOutlined, GitHub, WebOutlined } from "@material-ui/icons";
+import profileImage from "../assets/images/Firdaus.jpg";
+import cvFile from "../files/FIRDAUS-CV-.pdf";
 
 export default {
   name: "Firdaus Aziz",
@@ -13,6 +15,8 @@ export default {
   email: "muhammad93firdaus@gmail.com",
   address: "Kajang, Selangor",
   phone: "01151381227",
+  photo: profileImage,
+  cvFile,
 
   socials: {
     Facebook: {
@@ -165,62 +169,4 @@ export default {
       ],
     },
   ],
-
-  form: {
-    Profile: [
-      { name: "name", label: "Name", size: 6 },
-      { filler: 6 },
-      { name: "dob", label: "Date of Birth", size: 4, type: "date" },
-      { filler: 8 },
-      { name: "email", label: "Email", size: 6 },
-      { filler: 6 },
-      { name: "position", label: "position", size: 6 },
-      { filler: 6 },
-      { name: "noTel", label: "No Tel", size: 6 },
-      { filler: 6 },
-      {
-        name: "address",
-        label: "Address",
-        size: 12,
-        rows: 4,
-        multiline: true,
-      },
-      {
-        name: "about",
-        label: "About",
-        size: 12,
-        rows: 4,
-        multiline: true,
-      },
-    ],
-
-    Socials_form: {
-      Facebook: [
-        { name: "link", label: "Link", size: 8 },
-        { filler: 4 },
-        { name: "namee", label: "Name", size: 6 },
-        { filler: 6 },
-        { name: "icon", label: "Icon", size: 6 },
-        { filler: 6 },
-      ],
-
-      Instagram: [
-        { name: "link", label: "Link", size: 8 },
-        { filler: 4 },
-        { name: "namee", label: "Name", size: 6 },
-        { filler: 6 },
-        { name: "icon", label: "Icon", size: 6 },
-        { filler: 6 },
-      ],
-
-      LinkedIn: [
-        { name: "link", label: "Link", size: 8 },
-        { filler: 4 },
-        { name: "namee", label: "Name", size: 6 },
-        { filler: 6 },
-        { name: "icon", label: "Icon", size: 6 },
-        { filler: 6 },
-      ],
-    },
-  },
 };

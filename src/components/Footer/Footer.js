@@ -1,9 +1,8 @@
 import { Typography } from "@material-ui/core";
 import React from "react";
 import "./Footer.css";
-import resumeData from "../../utils/resumeData";
 
-const Footer = () => {
+const Footer = ({ resumeData }) => {
   return (
     <div className="footer">
       <div className="footer_left">
