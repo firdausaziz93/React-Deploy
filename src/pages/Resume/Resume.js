@@ -1,23 +1,19 @@
 import React from "react";
 import "./Resume.css";
 import { Grid, Icon, Typography, Paper, TextField } from "@material-ui/core";
-import ResumeData from "../../utils/resumeData";
 import CustomTimeline, {
   CustomTimelineSeparator,
 } from "../../components/Timeline/Timeline";
 import WorkIcon from "@material-ui/icons/Work";
 import {
-  TimelineConnector,
   TimelineContent,
   TimelineItem,
-  TimelineSeparator,
   TimelineDot,
 } from "@material-ui/lab";
 import SchoolIcon from "@material-ui/icons/School";
-import resumeData from "../../utils/resumeData";
 import CustomButton from "../../components/Button/Button";
 
-const Resume = () => {
+const Resume = ({ resumeData }) => {
   return (
     <>
       {/* about me */}
@@ -28,7 +24,7 @@ const Resume = () => {
         </Grid>
         <Grid item xs={12}>
           <Typography variant="body2" className="aboutme_text">
-            {ResumeData.about}
+            {resumeData.about}
           </Typography>
         </Grid>
       </Grid>
@@ -45,8 +41,8 @@ const Resume = () => {
             {/* experiences */}
             <Grid item sm={12} md={6}>
               <CustomTimeline title="Work Experiences" icon={<WorkIcon />}>
-                {ResumeData.experiences.map((exp) => (
-                  <TimelineItem>
+                {resumeData.experiences.map((exp, index) => (
+                  <TimelineItem key={`experience-${index}`}>
                     <CustomTimelineSeparator />
                     <TimelineContent className="timeline_content">
                       <Typography className="timeline_title">
@@ -67,8 +63,8 @@ const Resume = () => {
             {/* education */}
             <Grid item sm={12} md={6}>
               <CustomTimeline title="Education" icon={<SchoolIcon />}>
-                {ResumeData.education.map((edu) => (
-                  <TimelineItem>
+                {resumeData.education.map((edu, index) => (
+                  <TimelineItem key={`education-${index}`}>
                     <CustomTimelineSeparator />
                     <TimelineContent className="timeline_content">
                       <Typography className="timeline_title">
@@ -99,16 +95,16 @@ const Resume = () => {
           <h6 className="section_title_text">My Services</h6>
         </Grid>
 
-        <Grid itam xs={12}>
+        <Grid item xs={12}>
           <Grid container spacing={3} justify="space-around">
-            {ResumeData.services.map((service) => (
-              <Grid item xs={12} sm={3} md={3}>
+            {resumeData.services.map((service, index) => (
+              <Grid item key={`service-${index}`} xs={12} sm={3} md={3}>
                 <div className="service">
                   <Icon className="service_icon">{service.icon}</Icon>
-                  <Typography className="service_title" varian="h6">
+                  <Typography className="service_title" variant="h6">
                     {service.title}
                   </Typography>
-                  <Typography className="service_desc" varian="body2">
+                  <Typography className="service_desc" variant="body2">
                     {service.desc}
                   </Typography>
                 </div>
@@ -126,14 +122,14 @@ const Resume = () => {
       >
         <Grid item xs={12}>
           <Grid container justify="space-between" spacing={3}>
-            {ResumeData.skills.map((skill) => (
-              <Grid item xs={12} sm={6} md={3}>
+            {resumeData.skills.map((skill, index) => (
+              <Grid item key={`skill-${index}`} xs={12} sm={6} md={3}>
                 <Paper elevation={0} className="skill">
                   <Typography variant="h6" className="skill_title">
                     {skill.title}
                   </Typography>
-                  {skill.desc.map((element) => (
-                    <Typography variant="body2" className="skill_desc">
+                  {skill.desc.map((element, index) => (
+                    <Typography key={`skill-${index}`} variant="body2" className="skill_desc">
                       <TimelineDot
                         variant="outlined"
                         className="timeline_dot"
@@ -192,27 +188,27 @@ const Resume = () => {
               <Grid container>
                 <Grid item xs={12}>
                   <Typography className="contact_info_item">
-                    <span>Address: </span> {ResumeData.address}
+                    <span>Address: </span> {resumeData.address}
                   </Typography>
                 </Grid>
                 <Grid item xs={12}>
                   <Typography className="contact_info_item">
-                    <span>Phone: </span> {ResumeData.phone}
+                    <span>Phone: </span> {resumeData.phone}
                   </Typography>
                 </Grid>
                 <Grid item xs={12}>
                   <Typography className="contact_info_item">
-                    <span>Email: </span> {ResumeData.email}
+                    <span>Email: </span> {resumeData.email}
                   </Typography>
                 </Grid>
               </Grid>
             </Grid>
             <Grid item xs={12}>
               <Grid container className="contactInfo_socialsContainer">
-                {Object.keys(ResumeData.socials).map((key) => (
-                  <Grid item className="contactInfo_social">
-                    <a href={resumeData.socials[key].link}>
-                      {resumeData.socials[key].icon}
+                {Object.entries(resumeData.socials).map(([key, social]) => (
+                  <Grid item key={key} className="contactInfo_social">
+                    <a href={social.link}>
+                      {social.icon || social.title || key}
                     </a>
                   </Grid>
                 ))}
