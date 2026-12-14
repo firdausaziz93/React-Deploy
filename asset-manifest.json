@@ -1,21 +1,21 @@
 {
   "files": {
-    "main.css": "/React-Deploy/static/css/main.76575250.chunk.css",
-    "main.js": "/React-Deploy/static/js/main.36aab7d3.chunk.js",
-    "main.js.map": "/React-Deploy/static/js/main.36aab7d3.chunk.js.map",
+    "main.css": "/React-Deploy/static/css/main.065cf658.chunk.css",
+    "main.js": "/React-Deploy/static/js/main.95bc98a2.chunk.js",
+    "main.js.map": "/React-Deploy/static/js/main.95bc98a2.chunk.js.map",
     "runtime-main.js": "/React-Deploy/static/js/runtime-main.6a61fdee.js",
     "runtime-main.js.map": "/React-Deploy/static/js/runtime-main.6a61fdee.js.map",
     "static/css/2.e94c1e4d.chunk.css": "/React-Deploy/static/css/2.e94c1e4d.chunk.css",
-    "static/js/2.d0a091f5.chunk.js": "/React-Deploy/static/js/2.d0a091f5.chunk.js",
-    "static/js/2.d0a091f5.chunk.js.map": "/React-Deploy/static/js/2.d0a091f5.chunk.js.map",
+    "static/js/2.1d9dc3e3.chunk.js": "/React-Deploy/static/js/2.1d9dc3e3.chunk.js",
+    "static/js/2.1d9dc3e3.chunk.js.map": "/React-Deploy/static/js/2.1d9dc3e3.chunk.js.map",
     "static/js/3.e3dc7cd8.chunk.js": "/React-Deploy/static/js/3.e3dc7cd8.chunk.js",
     "static/js/3.e3dc7cd8.chunk.js.map": "/React-Deploy/static/js/3.e3dc7cd8.chunk.js.map",
     "static/js/4.a1f59809.chunk.js": "/React-Deploy/static/js/4.a1f59809.chunk.js",
     "static/js/4.a1f59809.chunk.js.map": "/React-Deploy/static/js/4.a1f59809.chunk.js.map",
     "index.html": "/React-Deploy/index.html",
     "static/css/2.e94c1e4d.chunk.css.map": "/React-Deploy/static/css/2.e94c1e4d.chunk.css.map",
-    "static/css/main.76575250.chunk.css.map": "/React-Deploy/static/css/main.76575250.chunk.css.map",
-    "static/js/2.d0a091f5.chunk.js.LICENSE.txt": "/React-Deploy/static/js/2.d0a091f5.chunk.js.LICENSE.txt",
+    "static/css/main.065cf658.chunk.css.map": "/React-Deploy/static/css/main.065cf658.chunk.css.map",
+    "static/js/2.1d9dc3e3.chunk.js.LICENSE.txt": "/React-Deploy/static/js/2.1d9dc3e3.chunk.js.LICENSE.txt",
     "static/media/FIRDAUS-CV-.ae61548a.pdf": "/React-Deploy/static/media/FIRDAUS-CV-.ae61548a.pdf",
     "static/media/Firdaus.d2db487b.jpg": "/React-Deploy/static/media/Firdaus.d2db487b.jpg",
     "static/media/index.css": "/React-Deploy/static/media/bg1.a383e355.jpg"
@@ -23,8 +23,8 @@
   "entrypoints": [
     "static/js/runtime-main.6a61fdee.js",
     "static/css/2.e94c1e4d.chunk.css",
-    "static/js/2.d0a091f5.chunk.js",
-    "static/css/main.76575250.chunk.css",
-    "static/js/main.36aab7d3.chunk.js"
+    "static/js/2.1d9dc3e3.chunk.js",
+    "static/css/main.065cf658.chunk.css",
+    "static/js/main.95bc98a2.chunk.js"
   ]
 }
