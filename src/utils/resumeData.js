@@ -101,6 +101,8 @@ export default {
     },
   ],
 
+  customSections: [],
+
   portfolio: [
     {
       tag: "react",

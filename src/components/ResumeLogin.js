@@ -36,7 +36,7 @@ const ResumeLogin = () => {
       <Grid item xs={12}>
         <Typography variant="h6">Sign in to edit</Typography>
         <Typography variant="body2">
-          Only the résumé owner can publish changes. Enter the email registered
+          Only the resume owner can publish changes. Enter the email registered
           with Supabase to receive a sign-in link.
         </Typography>
       </Grid>

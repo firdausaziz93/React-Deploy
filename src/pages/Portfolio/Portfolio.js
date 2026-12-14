@@ -17,7 +17,6 @@ const profileFields = [
   { name: "phone", label: "Phone" },
   { name: "address", label: "Address" },
   { name: "photo", label: "Profile image URL or public path" },
-  { name: "cvFile", label: "CV file URL or public path" },
   { name: "about", label: "About me", multiline: true, rows: 5 },
 ];
 
@@ -90,6 +89,7 @@ const tabs = [
   { value: "services", label: "Services" },
   { value: "skills", label: "Skills" },
   { value: "portfolio", label: "Portfolio" },
+  { value: "customSections", label: "Custom sections" },
 ];
 
 const Portfolio = ({
@@ -182,9 +182,31 @@ const Portfolio = ({
     onChange({ ...resumeData, socials });
   };
 
+  const updateCustomSections = (sections) => {
+    onChange({ ...resumeData, customSections: sections });
+  };
+
+  const updateCustomSection = (sectionIndex, changes) => {
+    updateCustomSections(
+      resumeData.customSections.map((section, index) =>
+        index === sectionIndex ? { ...section, ...changes } : section
+      )
+    );
+  };
+
+  const updateCustomEntry = (sectionIndex, entryIndex, changes) => {
+    const section = resumeData.customSections[sectionIndex];
+    updateCustomSection(sectionIndex, {
+      entries: section.entries.map((entry, index) =>
+        index === entryIndex ? { ...entry, ...changes } : entry
+      ),
+    });
+  };
+
   const renderTextField = (field, value, onFieldChange) => (
     <TextField
       key={field.name}
+      id={field.id}
       fullWidth
       label={field.label}
       variant="outlined"
@@ -251,7 +273,7 @@ const Portfolio = ({
     <Grid container className="section pb_45 pt_45" spacing={2}>
       <Grid item xs={12} className="section_title">
         <span></span>
-        <h6 className="section_title_text">Résumé Editor</h6>
+        <h6 className="section_title_text">Resume Editor</h6>
       </Grid>
 
       <Grid item xs={12}>
@@ -350,6 +372,106 @@ const Portfolio = ({
           <Grid item xs={12}>
             <Button variant="outlined" onClick={addSocial}>
               Add social link
+            </Button>
+          </Grid>
+        </Grid>
+      )}
+
+      {tabValue === "customSections" && (
+        <Grid container item xs={12} spacing={2} className="pb_45 pt_45">
+          {resumeData.customSections.map((section, sectionIndex) => (
+            <Grid container item xs={12} spacing={2} key={`section-${sectionIndex}`}>
+              <Grid item xs={12}>
+                <Typography variant="subtitle1">
+                  Section {sectionIndex + 1}
+                </Typography>
+              </Grid>
+              <Grid item xs={12}>
+                {renderTextField(
+                  {
+                    name: "sectionTitle",
+                    id: `section-${sectionIndex}-title`,
+                    label: "Section title",
+                  },
+                  section.title,
+                  (title) => updateCustomSection(sectionIndex, { title })
+                )}
+              </Grid>
+              {section.entries.map((entry, entryIndex) => (
+                <Grid
+                  container
+                  item
+                  xs={12}
+                  spacing={2}
+                  key={`entry-${entryIndex}`}
+                >
+                  <Grid item xs={12}>
+                    <Typography variant="subtitle2">
+                      Item {entryIndex + 1}
+                    </Typography>
+                  </Grid>
+                  {[
+                    { name: "title", label: "Item title" },
+                    { name: "description", label: "Description", multiline: true, rows: 3 },
+                    { name: "link", label: "Link URL (optional)" },
+                  ].map((field) => (
+                    <Grid item xs={12} key={field.name}>
+                      {renderTextField(
+                        {
+                          ...field,
+                          id: `section-${sectionIndex}-entry-${entryIndex}-${field.name}`,
+                        },
+                        entry[field.name],
+                        (value) => updateCustomEntry(sectionIndex, entryIndex, {
+                          [field.name]: value,
+                        })
+                      )}
+                    </Grid>
+                  ))}
+                  <Grid item xs={12}>
+                    <Button
+                      color="secondary"
+                      aria-label={`Remove item ${entryIndex + 1} from section ${sectionIndex + 1}`}
+                      onClick={() => updateCustomSection(sectionIndex, {
+                        entries: section.entries.filter((_, index) => index !== entryIndex),
+                      })}
+                    >
+                      Remove item
+                    </Button>
+                  </Grid>
+                </Grid>
+              ))}
+              <Grid item xs={12}>
+                <Button
+                  variant="outlined"
+                  aria-label={`Add item to section ${sectionIndex + 1}`}
+                  onClick={() => updateCustomSection(sectionIndex, {
+                    entries: [...section.entries, { title: "", description: "", link: "" }],
+                  })}
+                >
+                  Add item
+                </Button>
+                <Button
+                  color="secondary"
+                  aria-label={`Remove section ${sectionIndex + 1}`}
+                  onClick={() => updateCustomSections(
+                    resumeData.customSections.filter((_, index) => index !== sectionIndex)
+                  )}
+                >
+                  Remove section
+                </Button>
+              </Grid>
+            </Grid>
+          ))}
+          <Grid item xs={12}>
+            <Button
+              variant="outlined"
+              onClick={() => updateCustomSections([
+                ...resumeData.customSections,
+                { title: "", entries: [] },
+              ])}
+            >
+              Add section
             </Button>
           </Grid>
         </Grid>

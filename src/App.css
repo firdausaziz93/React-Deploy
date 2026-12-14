@@ -82,3 +82,139 @@
 .graybg {
   background-color: #fafafa;
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+
+  body {
+    min-width: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .top_60 {
+    margin-top: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .header,
+  .footer,
+  .profile .button_container,
+  .contact-form {
+    display: none !important;
+  }
+
+  .resume-layout {
+    display: block !important;
+    position: relative;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .resume-layout > .MuiGrid-item {
+    padding: 0 !important;
+  }
+
+  .resume-layout > .profile-column {
+    float: left;
+    width: 26%;
+    max-width: 26%;
+    min-height: 281mm;
+    margin-right: 18px;
+  }
+
+  .resume-layout > .content-column {
+    display: contents;
+  }
+
+  .profile,
+  .main-content {
+    display: block;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .cointainer_shadow,
+  .skill {
+    box-shadow: none !important;
+  }
+
+  .timelineItem_text,
+  .skill,
+  .contact_info_item {
+    overflow-wrap: anywhere;
+  }
+
+  .timeline .MuiTimelineContent-root {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .profile_information .timeline .timeline_firstItem {
+    min-height: 0 !important;
+  }
+
+  .section {
+    padding-left: 18px;
+    padding-right: 18px;
+    width: auto !important;
+  }
+
+  .section.p_50 {
+    padding: 24px !important;
+  }
+
+  .skill {
+    padding: 12px;
+  }
+
+  .contact-section {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .resume_timeline > .MuiGrid-item,
+  .print-two-columns > .MuiGrid-item {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+
+  .main-content .print-education {
+    display: flex !important;
+  }
+
+  .print-work-section {
+    break-before: page;
+  }
+
+  .resume_timeline > .MuiGrid-item {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .resume_timeline > .screen-education {
+    display: none;
+  }
+
+  .section_title {
+    break-after: avoid-page;
+  }
+
+  .portfolio_card,
+  .custom_section_card,
+  .service,
+  .skill,
+  .timeline .MuiTimelineItem-root {
+    break-inside: avoid;
+  }
+
+  .portfolio_card,
+  .custom_section_card {
+    overflow: visible;
+  }
+}

@@ -7,6 +7,7 @@ import TimelineItem from "@material-ui/lab/TimelineItem";
 import TimelineContent from "@material-ui/lab/TimelineContent";
 import CustomButton from "../Button/Button";
 import GetAppOutlinedIcon from "@material-ui/icons/GetAppOutlined";
+import { useRouteMatch } from "react-router-dom";
 
 const CustomTimelineItem = ({ title, text, link }) => (
   <TimelineItem className={"timeline_firstItem"}>
@@ -28,13 +29,8 @@ const CustomTimelineItem = ({ title, text, link }) => (
   </TimelineItem>
 );
 
-const Profile = ({ resumeData }) => {
-  const downloadCv = () => {
-    if (resumeData.cvFile) {
-      window.open(resumeData.cvFile, "_blank", "noopener,noreferrer");
-    }
-    return false;
-  };
+const Profile = ({ resumeData, canPrint }) => {
+  const isResumePage = useRouteMatch({ path: "/", exact: true });
 
   return (
     <div className="profile container_shadow">
@@ -63,15 +59,16 @@ const Profile = ({ resumeData }) => {
             />
           ))}
         </CustomTimeline>
-        <div className="button_container">
-          {/* <a href="src/files/FIRDAUS-CV-.pdf" download="FIRDAUS-CV-.pdf"> */}
-          <CustomButton
-            text={"Download CV"}
-            icon={<GetAppOutlinedIcon />}
-            onclick={downloadCv}
-          ></CustomButton>
-          {/* </a> */}
-        </div>
+        {isResumePage && (
+          <div className="button_container">
+            <CustomButton
+              text="Save CV as PDF"
+              icon={<GetAppOutlinedIcon />}
+              onclick={() => window.print()}
+              disabled={!canPrint}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

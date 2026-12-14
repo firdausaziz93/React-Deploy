@@ -10,7 +10,7 @@ beforeEach(() => {
   jest.clearAllMocks();
 });
 
-test("reads and restores a saved résumé", async () => {
+test("reads and restores a saved resume", async () => {
   const maybeSingle = jest.fn().mockResolvedValue({
     data: { data: { name: "Updated name" } },
     error: null,
@@ -44,9 +44,14 @@ test("saves serializable data and surfaces authorization errors", async () => {
     .mockResolvedValueOnce({ error: null })
     .mockResolvedValueOnce({ error: new Error("write denied") });
   supabase.from.mockReturnValue({ upsert });
+  const customSections = [{
+    title: "Awards",
+    entries: [{ title: "Winner", description: "2025", link: "" }],
+  }];
 
-  await writeResume(defaultResumeData);
+  await writeResume({ ...defaultResumeData, customSections });
   expect(upsert.mock.calls[0][0].data.socials.LinkedIn.icon).toBeUndefined();
   expect(upsert.mock.calls[0][0].data.photo).toBeUndefined();
+  expect(upsert.mock.calls[0][0].data.customSections).toEqual(customSections);
   await expect(writeResume(defaultResumeData)).rejects.toThrow("write denied");
 });

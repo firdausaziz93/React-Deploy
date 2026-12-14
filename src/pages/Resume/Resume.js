@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./Resume.css";
 import { Grid, Icon, Typography, Paper, TextField } from "@material-ui/core";
 import CustomTimeline, {
@@ -12,6 +12,94 @@ import {
 } from "@material-ui/lab";
 import SchoolIcon from "@material-ui/icons/School";
 import CustomButton from "../../components/Button/Button";
+
+const webUrl = (value) => {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const trimmed = value.trim();
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
+
+  try {
+    const url = new URL(trimmed);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+  } catch (error) {
+    return null;
+  }
+};
+
+const ProjectCard = ({ project }) => {
+  const [imageError, setImageError] = useState(false);
+  const imageUrl = webUrl(project.image);
+  const links = Array.isArray(project.links) ? project.links : [];
+
+  useEffect(() => setImageError(false), [project.image]);
+
+  return (
+    <article className="portfolio_card">
+      {project.image && (
+        imageUrl && !imageError ? (
+          <img
+            className="portfolio_image"
+            src={imageUrl}
+            alt={`${project.title || "Project"} preview`}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setImageError(true)}
+          />
+        ) : (
+          <div className="portfolio_image_fallback">Image unavailable</div>
+        )
+      )}
+      <div className="portfolio_card_body">
+        {project.tag && <span className="portfolio_tag">{project.tag}</span>}
+        <Typography variant="h6" className="portfolio_title">
+          {project.title}
+        </Typography>
+        <Typography variant="body2" className="portfolio_description">
+          {project.desc}
+        </Typography>
+        <div className="portfolio_links">
+          {links.map(({ link }, index) => {
+            if (!link) return null;
+            if (typeof link !== "string") {
+              return <span key={index}>Invalid project link</span>;
+            }
+            if (!link.trim()) return null;
+            const href = webUrl(link);
+            return href ? (
+              <a key={index} href={href} target="_blank" rel="noopener noreferrer">
+                View project{links.length > 1 ? ` ${index + 1}` : ""}
+              </a>
+            ) : <span key={index}>Invalid project link</span>;
+          })}
+        </div>
+      </div>
+    </article>
+  );
+};
+
+const EducationTimeline = ({ education }) => (
+  <CustomTimeline title="Education" icon={<SchoolIcon />}>
+    {education.map((edu, index) => (
+      <TimelineItem key={`education-${index}`}>
+        <CustomTimelineSeparator />
+        <TimelineContent className="timeline_content">
+          <Typography className="timeline_title">
+            {edu.title}
+          </Typography>
+          <Typography variant="caption" className="timeline_date">
+            {edu.from}
+          </Typography>
+          <Typography variant="body2" className="timeline_date">
+            {edu.date}
+          </Typography>
+          <Typography variant="body2" className="timeline_desc">
+            {edu.cgpa}
+          </Typography>
+        </TimelineContent>
+      </TimelineItem>
+    ))}
+  </CustomTimeline>
+);
 
 const Resume = ({ resumeData }) => {
   return (
@@ -29,8 +117,14 @@ const Resume = ({ resumeData }) => {
         </Grid>
       </Grid>
 
+      <Grid container className="section pb_45 print-education">
+        <Grid item xs={12}>
+          <EducationTimeline education={resumeData.education} />
+        </Grid>
+      </Grid>
+
       {/* education and experiences */}
-      <Grid container className="section pb_45">
+      <Grid container className="section pb_45 print-work-section">
         <Grid item className="section_title mb_30">
           <span></span>
           <h6 className="section_title_text">Resume</h6>
@@ -61,28 +155,8 @@ const Resume = ({ resumeData }) => {
             </Grid>
 
             {/* education */}
-            <Grid item sm={12} md={6}>
-              <CustomTimeline title="Education" icon={<SchoolIcon />}>
-                {resumeData.education.map((edu, index) => (
-                  <TimelineItem key={`education-${index}`}>
-                    <CustomTimelineSeparator />
-                    <TimelineContent className="timeline_content">
-                      <Typography className="timeline_title">
-                        {edu.title}
-                      </Typography>
-                      <Typography variant="caption" className="timeline_date">
-                        {edu.from}
-                      </Typography>
-                      <Typography variant="body2" className="timeline_date">
-                        {edu.date}
-                      </Typography>
-                      <Typography variant="body2" className="timeline_desc">
-                        {edu.cgpa}
-                      </Typography>
-                    </TimelineContent>
-                  </TimelineItem>
-                ))}
-              </CustomTimeline>
+            <Grid item sm={12} md={6} className="screen-education">
+              <EducationTimeline education={resumeData.education} />
             </Grid>
           </Grid>
         </Grid>
@@ -96,7 +170,7 @@ const Resume = ({ resumeData }) => {
         </Grid>
 
         <Grid item xs={12}>
-          <Grid container spacing={3} justify="space-around">
+          <Grid container spacing={3} justify="space-around" className="print-two-columns">
             {resumeData.services.map((service, index) => (
               <Grid item key={`service-${index}`} xs={12} sm={3} md={3}>
                 <div className="service">
@@ -121,7 +195,7 @@ const Resume = ({ resumeData }) => {
         className="section graybg pb_45 p_50"
       >
         <Grid item xs={12}>
-          <Grid container justify="space-between" spacing={3}>
+          <Grid container justify="space-between" spacing={3} className="print-two-columns">
             {resumeData.skills.map((skill, index) => (
               <Grid item key={`skill-${index}`} xs={12} sm={6} md={3}>
                 <Paper elevation={0} className="skill">
@@ -144,9 +218,62 @@ const Resume = ({ resumeData }) => {
         </Grid>
       </Grid>
 
+      {resumeData.portfolio.length > 0 && (
+        <Grid container className="section pb_45">
+          <Grid item className="section_title mb_30">
+            <span></span>
+            <h6 className="section_title_text">Portfolio</h6>
+          </Grid>
+          <Grid item xs={12}>
+            <Grid container spacing={3} className="print-two-columns">
+              {resumeData.portfolio.map((project, index) => (
+                <Grid item xs={12} sm={6} key={`project-${index}`}>
+                  <ProjectCard project={project} />
+                </Grid>
+              ))}
+            </Grid>
+          </Grid>
+        </Grid>
+      )}
+
+      {resumeData.customSections.map((section, index) => (
+        <Grid container className="section pb_45" key={`section-${index}`}>
+          <Grid item className="section_title mb_30">
+            <span></span>
+            <h6 className="section_title_text">{section.title}</h6>
+          </Grid>
+          <Grid item xs={12}>
+            <Grid container spacing={3} className="print-two-columns">
+              {section.entries.map((entry, entryIndex) => {
+                const href = webUrl(entry.link);
+                return (
+                  <Grid item xs={12} sm={6} key={`entry-${entryIndex}`}>
+                    <article className="custom_section_card">
+                      <Typography variant="h6" className="portfolio_title">
+                        {entry.title}
+                      </Typography>
+                      <Typography variant="body2" className="portfolio_description">
+                        {entry.description}
+                      </Typography>
+                      {entry.link && (
+                        href ? (
+                          <a href={href} target="_blank" rel="noopener noreferrer">
+                            View details
+                          </a>
+                        ) : <span>Invalid link</span>
+                      )}
+                    </article>
+                  </Grid>
+                );
+              })}
+            </Grid>
+          </Grid>
+        </Grid>
+      ))}
+
       {/* contact */}
-      <Grid container spacing={6} className="section pt_45 pb_45">
-        <Grid item xs={12} lg={7}>
+      <Grid container spacing={6} className="section contact-section pt_45 pb_45">
+        <Grid item xs={12} lg={7} className="contact-form">
           <Grid container>
             <Grid item className="section_title mb_30">
               <span></span>

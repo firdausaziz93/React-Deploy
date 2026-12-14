@@ -16,7 +16,9 @@ jest.mock("./utils/resumeApi", () => ({
   readResume: jest.fn(),
   writeResume: jest.fn(),
 }));
-jest.mock("./components/Profile/Profile", () => () => null);
+jest.mock("./components/Profile/Profile", () => ({ canPrint }) => (
+  <button disabled={!canPrint}>Save CV as PDF</button>
+));
 jest.mock("./components/Header/Header", () => () => null);
 jest.mock("./components/Footer/Footer", () => () => null);
 jest.mock("./pages/Resume/Resume", () => () => <div>Public resume</div>);
@@ -37,6 +39,44 @@ beforeEach(() => {
 });
 
 afterEach(() => jest.clearAllMocks());
+
+test("does not display a loading message while fetching the resume", () => {
+  supabase.auth.onAuthStateChange.mockReturnValue({
+    data: { subscription: { unsubscribe: jest.fn() } },
+  });
+  readResume.mockReturnValue(new Promise(() => {}));
+
+  render(<App />);
+
+  expect(screen.queryByText(/loading/i)).toBeNull();
+  expect(screen.getByRole("button", { name: /save cv as pdf/i }).disabled).toBe(true);
+});
+
+test("still reports a database loading error", async () => {
+  supabase.auth.onAuthStateChange.mockReturnValue({
+    data: { subscription: { unsubscribe: jest.fn() } },
+  });
+  readResume.mockRejectedValue(new Error("network error"));
+  const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+
+  render(<App />);
+
+  expect((await screen.findByRole("alert")).textContent).toContain("network error");
+  expect(screen.getByRole("button", { name: /save cv as pdf/i }).disabled).toBe(true);
+  consoleError.mockRestore();
+});
+
+test("enables PDF printing after the published resume loads", async () => {
+  supabase.auth.onAuthStateChange.mockReturnValue({
+    data: { subscription: { unsubscribe: jest.fn() } },
+  });
+
+  render(<App />);
+
+  await waitFor(() => expect(
+    screen.getByRole("button", { name: /save cv as pdf/i }).disabled
+  ).toBe(false));
+});
 
 test("signed-out visitors cannot open the editor", async () => {
   supabase.auth.onAuthStateChange.mockImplementation((callback) => {
