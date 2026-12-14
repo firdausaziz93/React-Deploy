@@ -7,7 +7,7 @@ const isRecord = (value) =>
 
 export const mergeSavedData = (savedData) => {
   if (!isRecord(savedData)) {
-    throw new Error("Saved résumé data must be an object.");
+    throw new Error("Saved resume data must be an object.");
   }
   const data = { ...defaultResumeData, ...savedData };
   const socials = isRecord(savedData.socials)
@@ -60,6 +60,19 @@ export const mergeSavedData = (savedData) => {
       : defaultResumeData[section];
   });
 
+  if (savedData.customSections !== undefined) {
+    if (!Array.isArray(savedData.customSections)) {
+      throw new Error("Custom sections must be an array.");
+    }
+    data.customSections = savedData.customSections.map((section) => {
+      if (!isRecord(section) || !Array.isArray(section.entries) ||
+          !section.entries.every(isRecord)) {
+        throw new Error("Custom section entries are invalid.");
+      }
+      return section;
+    });
+  }
+
   return data;
 };
 
@@ -93,15 +106,15 @@ export const loadResumeData = () => {
 
     const parsedData = JSON.parse(storedData);
     if (!isRecord(parsedData)) {
-      throw new Error("Saved résumé data must be an object.");
+      throw new Error("Saved resume data must be an object.");
     }
 
     return { data: mergeSavedData(parsedData), message: "", hasSaved: true };
   } catch (error) {
-    console.error("Could not load saved résumé data.", error);
+    console.error("Could not load saved resume data.", error);
     return {
       data: defaultResumeData,
-      message: "Could not load saved edits. Showing the original résumé data.",
+      message: "Could not load saved edits. Showing the original resume data.",
       hasSaved: false,
     };
   }

@@ -1,6 +1,7 @@
 import defaultResumeData from "./resumeData";
 import {
   clearSavedResumeData,
+  mergeSavedData,
   loadResumeData,
   saveResumeData,
 } from "./resumeStorage";
@@ -9,7 +10,17 @@ afterEach(() => {
   clearSavedResumeData();
 });
 
-test("saves editable résumé details and restores built-in icons", () => {
+test("loads old data and preserves new custom sections", () => {
+  expect(mergeSavedData({ name: "Old data" }).customSections).toEqual([]);
+  const customSections = [{
+    title: "Awards",
+    entries: [{ title: "Winner", description: "2025", link: "" }],
+  }];
+  saveResumeData({ ...defaultResumeData, customSections });
+  expect(loadResumeData().data.customSections).toEqual(customSections);
+});
+
+test("saves editable resume details and restores built-in icons", () => {
   const updatedData = {
     ...defaultResumeData,
     name: "Updated name",

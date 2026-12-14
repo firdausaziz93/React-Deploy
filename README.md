@@ -1,6 +1,6 @@
 # React Deploy
 
-A React 17 résumé and portfolio website built with Create React App. The source code is on the `master` branch; the generated website is published to the `gh-pages` branch.
+A React 17 resume and portfolio website built with Create React App. The source code is on the `master` branch; the generated website is published to the `gh-pages` branch.
 
 The configured project website is [https://firdausaziz93.github.io/React-Deploy/](https://firdausaziz93.github.io/React-Deploy/). The root URL `https://firdausaziz93.github.io/` is a different Pages address and currently returns 404.
 
@@ -20,20 +20,22 @@ Open [http://localhost:3000](http://localhost:3000). The development server relo
 
 ## Project structure
 
-- `src/App.js` assembles the profile, header, résumé/editor pages, and footer. `/` displays the résumé; `/form` opens the résumé editor.
+- `src/App.js` assembles the profile, header, resume/editor pages, and footer. `/` displays the resume; `/form` opens the resume editor.
 - `src/components/` contains reusable page elements such as the profile, header, footer, and timeline.
-- `src/pages/` contains the résumé and portfolio pages.
-- `src/utils/resumeData.js` holds the résumé, profile, social-link, and portfolio content.
+- `src/pages/` contains the resume and portfolio pages.
+- `src/utils/resumeData.js` holds the resume, profile, social-link, and portfolio content.
 - `src/assets/images/` and `src/files/` hold images and source documents used by the app.
 - `public/` contains static files copied into the production build.
 
-## Edit résumé details
+## Edit resume details
 
-The résumé is public, but the **Form** tab is hidden from signed-out visitors by default. To edit, open [the local admin link](http://localhost:3000/React-Deploy/?admin=1) or [the deployed admin link](https://firdausaziz93.github.io/React-Deploy/?admin=1), select **Form**, and sign in as the owner via the email magic link. After signing in, **Form** remains visible for the session. Edit the draft and select **Save to Supabase**. Changes are visible to all visitors after a successful save. Changes to the app itself still require redeployment.
+The resume is public, but the **Form** tab is hidden from signed-out visitors by default. To edit, open [the local admin link](http://localhost:3000/React-Deploy/?admin=1) or [the deployed admin link](https://firdausaziz93.github.io/React-Deploy/?admin=1), select **Form**, and sign in as the owner via the email magic link. After signing in, **Form** remains visible for the session. Edit the draft and select **Save to Supabase**. Changes are visible to all visitors after a successful save. Changes to the app itself still require redeployment.
 
 The admin link only reveals the navigation; it is not a password. Supabase authentication and the owner-only RLS policies are what prevent unauthorized writes.
 
-To migrate previous browser-only edits, open **Form** in the same browser and origin where you made them, sign in, and select **Import browser data**, then **Save to Supabase**. Import only changes the draft and never deletes the browser copy. If Supabase already contains a résumé, importing and saving replaces it; check the draft first. Local and deployed websites have separate browser storage.
+To migrate previous browser-only edits, open **Form** in the same browser and origin where you made them, sign in, and select **Import browser data**, then **Save to Supabase**. Import only changes the draft and never deletes the browser copy. If Supabase already contains a resume, importing and saving replaces it; check the draft first. Local and deployed websites have separate browser storage.
+
+Use the **Portfolio** tab to add projects and the **Custom sections** tab to add named sections with items (title, description and optional link). Save the draft to publish them on the resume. Portfolio images and links accept HTTP(S) URLs or paths on this site.
 
 ### Supabase setup
 
@@ -50,7 +52,15 @@ To migrate previous browser-only edits, open **Form** in the same browser and or
    Find these values in the Supabase project's Connect/API settings. Use a publishable key, never a secret or `service_role` key. Create React App embeds `REACT_APP_` values in the public build; they are not secrets. Restart the development server after changing them.
 5. Once the owner signs in, save the initial draft or import existing browser data. Verify signed-out visitors can read the row and cannot insert or update it, and that only the owner can save.
 
-Profile image and CV fields accept URLs or public paths, not file uploads. If those files should be shared, use publicly accessible, stable URLs; a local-only path will not work for other visitors.
+The profile image field accepts a URL or public path, not a file upload. Use a publicly accessible, stable URL; a local-only path will not work for other visitors.
+
+### Save the resume as a PDF
+
+On the public resume, select **Save CV as PDF** and choose **Save as PDF** in the browser's print dialog. The PDF uses the currently published resume, including portfolio and custom sections. The first page places the profile alongside the introduction and education; later pages use the full width. The contact form and navigation are omitted. Save edits to Supabase first. The button is unavailable while the resume loads or if it fails to load. For the closest appearance, enable **Background graphics** in the browser's print settings. Page breaks and colors may vary by browser.
+
+## Link preview
+
+Social sharing metadata is in `public/index.html`; `public/social-preview.png` is a static 1200 × 630 screenshot shown by platforms that support link previews. It does not update automatically when the resume changes. Replace the image and redeploy to update it; platforms may cache the old preview. Update the absolute Open Graph and Twitter image URLs if the website URL changes.
 
 ## Publish changes to GitHub Pages
 

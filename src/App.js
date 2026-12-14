@@ -51,13 +51,13 @@ function App() {
       setHasCloudData(Boolean(data));
       setLoadStatus("ready");
       if (!data) {
-        setMessage("No résumé has been published to Supabase yet.");
+        setMessage("No resume has been published to Supabase yet.");
       }
     }).catch((error) => {
-      console.error("Could not load résumé from Supabase.", error);
+      console.error("Could not load resume from Supabase.", error);
       if (active) {
         setLoadStatus("error");
-        setErrorMessage(`Could not load résumé from Supabase: ${error.message}`);
+        setErrorMessage(`Could not load resume from Supabase: ${error.message}`);
       }
     });
 
@@ -75,10 +75,10 @@ function App() {
       await writeResume(draft);
       setResumeData(draft);
       setHasCloudData(true);
-      setMessage("Résumé saved to Supabase and visible to visitors.");
+      setMessage("Resume saved to Supabase and visible to visitors.");
     } catch (error) {
-      console.error("Could not save résumé to Supabase.", error);
-      setErrorMessage(`Could not save résumé to Supabase: ${error.message}`);
+      console.error("Could not save resume to Supabase.", error);
+      setErrorMessage(`Could not save resume to Supabase: ${error.message}`);
     } finally {
       setSaving(false);
     }
@@ -86,7 +86,7 @@ function App() {
 
   const importLocal = () => {
     if (hasCloudData && !window.confirm(
-      "Replace your current draft with this browser's saved résumé? You must still click Save to publish it."
+      "Replace your current draft with this browser's saved resume? You must still click Save to publish it."
     )) return;
     setDraft(localData.data);
     setMessage("Browser data loaded into the draft. Click Save to publish it.");
@@ -110,17 +110,14 @@ function App() {
     <Container className={"top_60"}>
       <Router basename={process.env.PUBLIC_URL}>
         <Header resumeData={resumeData} isAuthenticated={Boolean(session)} />
-        {loadStatus === "loading" && (
-          <Typography role="status">Loading résumé from Supabase...</Typography>
-        )}
         {errorMessage && (
           <Typography role="alert" color="error">{errorMessage}</Typography>
         )}
-        <Grid container spacing={7}>
-          <Grid item xs={12} sm={4} md={4} lg={3}>
-            <Profile resumeData={resumeData} />
+        <Grid container spacing={7} className="resume-layout">
+          <Grid item xs={12} sm={4} md={4} lg={3} className="profile-column">
+            <Profile resumeData={resumeData} canPrint={loadStatus === "ready"} />
           </Grid>
-          <Grid item xs zeroMinWidth>
+          <Grid item xs zeroMinWidth className="content-column">
             <div className="main-content cointainer_shadow">
               <Switch>
                 <Route path="/form">
